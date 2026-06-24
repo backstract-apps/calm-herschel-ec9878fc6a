@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: calm-herschel-ec9878fc6a-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /us-east-1-backstractelb-70674b-coll-d1f2ce4f943d4f1e959f4e232054a2c6
+      backendRefs:
+        - name: calm-herschel-ec9878fc6a-srv
+          port: 80
